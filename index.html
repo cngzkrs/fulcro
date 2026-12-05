@@ -1,44 +1,119 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fulcro · Focus timer that builds up</title>
-<meta name="description" content="Fulcro is a calm focus and Pomodoro timer. Every session adds a stone to your tower; exam mode for 30+ countries. iPhone, iPad, Apple Watch, Mac and Android.">
-<meta property="og:title" content="Fulcro · Focus timer that builds up">
+<title>Fulcro · Focus that builds up</title>
+<meta name="description" content="Fulcro is a calm focus and Pomodoro timer. Every session adds a stone to your tower; weekly stars, monthly medals and an exam mode for 30+ countries. iPhone, iPad, Apple Watch, Mac and Android.">
+<meta property="og:title" content="Fulcro · Focus that builds up">
 <meta property="og:description" content="Every focus session adds a stone. Keep your streak, earn monthly medals, track your exam prep.">
 <meta property="og:image" content="https://cngzkrs.github.io/fulcro/img/shore.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="landing.css">
+<script>
+  // Theme before paint: saved choice, else the system's.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('fulcro-theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body class="landing">
 <nav>
-  <a class="brand" href="./"><img src="img/icon.png" alt="" width="22" height="22">Fulcro</a>
-  <a href="#features" data-i18n="features">Features</a>
-  <a href="support.html" data-i18n="support">Support</a>
+  <a class="brand" href="./"><img src="img/icon.png" alt="" width="24" height="24">Fulcro</a>
+  <a class="nav-link" href="#features" data-i18n="nav_features">Features</a>
+  <a class="nav-link" href="support.html" data-i18n="nav_support">Support</a>
+  <div class="themes" role="group" aria-label="Theme">
+    <button type="button" data-set-theme="light" aria-label="Light"></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark"></button>
+    <button type="button" data-set-theme="sunset" aria-label="Sunset"></button>
+  </div>
   <select class="lang-toggle" aria-label="Language"></select>
 </nav>
 
 <header class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="hero-text">
-    <p class="eyebrow" data-i18n="focus_pomodoro_timer">Focus &amp; Pomodoro timer</p>
-    <h1>
-      <span data-i18n="focus_that">Focus that</span>
-      <span class="shine" data-i18n="builds_up">builds up.</span>
-    </h1>
-    <p class="lead" data-i18n="every_focus_session_adds">Every focus session adds a stone to today's tower. Reach your goal and a glowing stone crowns it. Calm, simple, and your data stays on your device.</p>
-    <div class="cta">
-      <span class="shimmer-btn" data-i18n="coming_soon_to_the_app_s">Coming soon to the App Store and Google Play</span>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="hero-text reveal">
+    <p class="pill"><span class="dot"></span><span data-i18n="hero_pill">Focus &amp; Pomodoro timer</span></p>
+    <h1><span data-i18n="hero_title_1">Focus that</span> <span class="shine" data-i18n="hero_title_2">builds up.</span></h1>
+    <p class="lead" data-i18n="hero_lead">A calm timer for deep work and study. Every session adds a stone to today's tower, every good week earns a star, every month a medal.</p>
+    <div class="cta-row">
+      <span class="shimmer-btn" data-i18n="cta_soon">Coming soon to the App Store and Google Play</span>
     </div>
-    <p class="small" data-i18n="iphone_ipad_apple_watch_">iPhone · iPad · Apple Watch · Mac · Android · 34 languages</p>
+    <ul class="ticks">
+      <li data-i18n="tick_free">Free to use, 7 days of Pro on us</li>
+      <li data-i18n="tick_private">No account, no ads</li>
+      <li data-i18n="tick_langs">34 languages</li>
+    </ul>
   </div>
-  <div class="phones">
-    <div class="phone back"><img src="img/week.jpg" alt="Week with stone towers" loading="lazy"></div>
-    <div class="phone front"><img src="img/today.jpg" alt="Today screen with the stone tower"></div>
+  <div class="hero-visual reveal">
+    <div class="phone"><img src="img/today.gif" alt="Fulcro Today screen" width="300"></div>
+    <div class="cairn-demo" aria-hidden="true">
+      <img class="st s1" src="img/stone_base.png" alt="">
+      <img class="st s2" src="img/stone_l.png" alt="">
+      <img class="st s3" src="img/stone_m.png" alt="">
+      <img class="st s4" src="img/stone_s.png" alt="">
+      <img class="st s5" src="img/stone_glow.png" alt="">
+    </div>
   </div>
 </header>
+
+<section class="steps">
+  <h2 class="section-title reveal" data-i18n="how_title">Small steps. Visible progress.</h2>
+  <div class="steps-grid">
+    <article class="step reveal">
+      <span class="num">1</span>
+      <div class="step-visual routine">
+        <span class="seg f"></span><span class="seg b"></span><span class="seg f"></span><span class="seg b"></span><span class="seg f"></span><span class="seg l"></span>
+      </div>
+      <h3 data-i18n="step1_t">Pick a routine</h3>
+      <p data-i18n="step1_d">Classic 25/5, long deep-work blocks or your own. Breaks come by themselves.</p>
+    </article>
+    <article class="step reveal">
+      <span class="num">2</span>
+      <div class="step-visual">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" class="track"/>
+          <circle cx="60" cy="60" r="50" class="bar"/>
+        </svg>
+        <span class="ring-time">25:00</span>
+      </div>
+      <h3 data-i18n="step2_t">Focus</h3>
+      <p data-i18n="step2_d">The timer keeps running on the Lock Screen, Dynamic Island, Apple Watch and Mac.</p>
+    </article>
+    <article class="step reveal">
+      <span class="num">3</span>
+      <div class="step-visual drop">
+        <img class="d1" src="img/stone_base.png" alt="">
+        <img class="d2" src="img/stone_m.png" alt="">
+        <img class="d3" src="img/stone_glow.png" alt="">
+      </div>
+      <h3 data-i18n="step3_t">A stone is added</h3>
+      <p data-i18n="step3_d">Longer sessions make bigger stones. Reach your daily goal and a glowing stone crowns the tower.</p>
+    </article>
+  </div>
+</section>
+
+<section class="demo reveal">
+  <div class="demo-card">
+    <div class="demo-text">
+      <h2 data-i18n="demo_t">Try it: earn a stone</h2>
+      <p data-i18n="demo_d">A ten-second focus session, right here. Stay on this page and watch your tower grow.</p>
+      <button type="button" class="demo-btn" data-i18n="demo_btn">Start a 10-second session</button>
+      <p class="demo-status" aria-live="polite"></p>
+    </div>
+    <div class="demo-visual">
+      <div class="demo-ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="bar"/></svg>
+        <span class="demo-time">0:10</span>
+      </div>
+      <div class="demo-tower" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
 
 <section class="marquee" aria-label="Exams">
   <div class="track">
@@ -47,49 +122,155 @@
   </div>
 </section>
 
-<main id="features" class="bento">
-  <article class="card wide">
-    <div class="card-text">
-      <img class="badge" src="img/tower.png" alt="" width="56">
-      <h2 data-i18n="a_stone_for_every_sessio">A stone for every session</h2>
-      <p data-i18n="longer_sessions_make_big">Longer sessions make bigger stones. Stop early and the stone falls off. Seven small towers show your week at a glance.</p>
+<main id="features" class="features">
+  <h2 class="section-title reveal" data-i18n="feat_title">Everything you need to focus. Nothing you don't.</h2>
+
+  <article class="feature reveal">
+    <div class="f-text">
+      <span class="tag" data-i18n="f1_tag">Timer</span>
+      <h3 data-i18n="f1_t">Make time for what matters</h3>
+      <p data-i18n="f1_d">Big, calm digits, routines with automatic breaks, quick +1 / +5 minutes, notes, categories and ambient sounds like rain or a café.</p>
     </div>
-    <img class="shot" src="img/week.jpg" alt="" loading="lazy">
+    <div class="f-visual"><div class="phone small"><img src="img/timer.gif" alt="Timer screen" loading="lazy" width="260"></div></div>
   </article>
 
-  <article class="card">
-    <img class="badge" src="img/medal_gold.png" alt="" width="56">
-    <h2 data-i18n="stars_and_medals">Stars and medals</h2>
-    <p data-i18n="a_star_for_every_week_on">A star for every week on target, a bronze, silver or gold medal for every month. No points, no store, nothing to manage.</p>
+  <article class="feature flip reveal">
+    <div class="f-text">
+      <span class="tag" data-i18n="f2_tag">Rewards</span>
+      <h3 data-i18n="f2_t">Every session leaves a mark</h3>
+      <p data-i18n="f2_d">Seven small towers show your week. A star for every week on target, a bronze, silver or gold medal for every month, and a card to share when the month ends.</p>
+      <div class="medals">
+        <img src="img/medal_bronze.png" alt="Bronze" width="64">
+        <img src="img/medal_silver.png" alt="Silver" width="64">
+        <img src="img/medal_gold.png" alt="Gold" width="64">
+      </div>
+    </div>
+    <div class="f-visual"><div class="phone small"><img src="img/ach.gif" alt="Achievements and month card" loading="lazy" width="260"></div></div>
   </article>
 
-  <article class="card tall">
-    <h2 data-i18n="your_month_on_the_shore">Your month on the shore</h2>
-    <p data-i18n="when_a_month_ends_its_ca">When a month ends, its card is ready to share.</p>
-    <div class="shore"><img src="img/shore.jpg" alt="" loading="lazy"><img class="medal" src="img/medal_gold.png" alt="Gold medal" width="110"></div>
+  <article class="feature reveal">
+    <div class="f-text">
+      <span class="tag" data-i18n="f3_tag">Exam mode</span>
+      <h3 data-i18n="f3_t">Big goals, small steps</h3>
+      <p data-i18n="f3_d">Exam mode knows the exams of 30+ countries: pick yours and its subjects arrive. Log questions per subject with correct, wrong and blank, track mock exams and follow the countdown.</p>
+    </div>
+    <div class="f-visual">
+      <div class="exam-card">
+        <div class="exam-head"><span>YKS</span><span class="days"><b class="count" data-to="187">0</b> <span data-i18n="days_left">days left</span></span></div>
+        <div class="exam-row"><span data-i18n="subj_math">Math</span><div class="bar"><i style="--w:82%"></i></div><b class="count" data-to="128">0</b></div>
+        <div class="exam-row"><span data-i18n="subj_physics">Physics</span><div class="bar"><i style="--w:56%"></i></div><b class="count" data-to="74">0</b></div>
+        <div class="exam-row"><span data-i18n="subj_lang">Language</span><div class="bar"><i style="--w:68%"></i></div><b class="count" data-to="96">0</b></div>
+        <div class="dyb"><span class="ok">✓ 241</span><span class="no">✗ 39</span><span class="bl">○ 18</span></div>
+      </div>
+    </div>
   </article>
 
-  <article class="card">
-    <h2 data-i18n="exam_mode_for_30_countri">Exam mode for 30+ countries</h2>
-    <p data-i18n="pick_your_exam_and_its_s">Pick your exam and its subjects arrive. Count questions per subject with correct, wrong and blank, log mock exams, and follow the countdown.</p>
+  <article class="feature flip reveal">
+    <div class="f-text">
+      <span class="tag" data-i18n="f4_tag">Insights</span>
+      <h3 data-i18n="f4_t">See how far you've come</h3>
+      <p data-i18n="f4_d">Days, weeks, months and years at a glance: time per category, your best hours, focus quality and a calendar of every day you showed up.</p>
+    </div>
+    <div class="f-visual">
+      <div class="chart-card">
+        <div class="bars">
+          <i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:80%"></i><i style="--h:95%"></i><i style="--h:30%"></i><i style="--h:62%"></i>
+        </div>
+        <div class="dots">
+          <i></i><i class="a"></i><i class="b"></i><i class="c"></i><i class="b"></i><i></i><i class="a"></i>
+          <i class="c"></i><i class="c"></i><i class="b"></i><i></i><i class="a"></i><i class="c"></i><i class="b"></i>
+          <i class="a"></i><i class="b"></i><i class="c"></i><i class="c"></i><i class="b"></i><i class="a"></i><i class="c"></i>
+        </div>
+      </div>
+    </div>
   </article>
 
-  <article class="card">
-    <h2 data-i18n="built_for_every_apple_sc">Built for every Apple screen</h2>
-    <p data-i18n="live_activity_on_the_loc">Live Activity on the Lock Screen and Dynamic Island, widgets, Siri, alarms that ring in silent mode, Apple Watch and a Mac menu bar timer.</p>
+  <article class="feature reveal">
+    <div class="f-text">
+      <span class="tag" data-i18n="f5_tag">Everywhere</span>
+      <h3 data-i18n="f5_t">Focus wherever you are</h3>
+      <p data-i18n="f5_d">Lock Screen and Dynamic Island, Home Screen widgets, Siri, alarms that ring in silent mode, a standalone Apple Watch app, a Mac menu bar timer and Android.</p>
+    </div>
+    <div class="f-visual">
+      <div class="devices">
+        <span class="chip" style="--d:0s">iPhone</span>
+        <span class="chip" style="--d:.4s">Apple Watch</span>
+        <span class="chip" style="--d:.8s">Mac</span>
+        <span class="chip" style="--d:1.2s">iPad</span>
+        <span class="chip" style="--d:1.6s">Android</span>
+        <span class="chip" style="--d:2s">Dynamic Island</span>
+        <span class="chip" style="--d:2.4s">Widgets</span>
+        <span class="chip" style="--d:2.8s">Siri</span>
+      </div>
+    </div>
   </article>
 
-  <article class="card wide plain">
-    <div class="card-text">
-      <img class="badge" src="img/star.png" alt="" width="52">
-      <h2 data-i18n="private_by_design">Private by design</h2>
-      <p data-i18n="your_sessions_notes_and_">Your sessions, notes and goals stay on your device. No account, no ads, no tracking. Try every Pro feature free for 7 days, no card needed.</p>
+  <article class="feature flip reveal">
+    <div class="f-text">
+      <span class="tag" data-i18n="f6_tag">Privacy</span>
+      <h3 data-i18n="f6_t">Your time. Your data.</h3>
+      <p data-i18n="f6_d">Sessions, notes and goals are stored on your device. No account, no ads, no tracking. Works offline.</p>
+    </div>
+    <div class="f-visual">
+      <div class="lock">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="40" height="28" rx="7"/><path d="M20 28v-7a12 12 0 0 1 24 0v7"/><circle cx="32" cy="42" r="4"/></svg>
+      </div>
     </div>
   </article>
 </main>
 
+<section class="who reveal">
+  <h2 class="section-title" data-i18n="who_t">Made for people who want to get things done</h2>
+  <div class="who-grid">
+    <div class="who-item"><b data-i18n="who1_t">Students</b><span data-i18n="who1_d">Homework, revision and daily study goals.</span></div>
+    <div class="who-item"><b data-i18n="who2_t">Exam prep</b><span data-i18n="who2_d">Subjects, question counts and mock exams.</span></div>
+    <div class="who-item"><b data-i18n="who3_t">Deep work</b><span data-i18n="who3_d">Long blocks for code, design and writing.</span></div>
+    <div class="who-item"><b data-i18n="who4_t">Readers</b><span data-i18n="who4_d">A quiet timer and ambient sounds.</span></div>
+  </div>
+</section>
+
+<section class="plans reveal">
+  <h2 class="section-title" data-i18n="plans_t">Free to start. Pro when you want more.</h2>
+  <div class="plans-grid">
+    <div class="plan">
+      <h3 data-i18n="free_t">Free</h3>
+      <ul>
+        <li data-i18n="free_1">Focus timer and routines</li>
+        <li data-i18n="free_2">Categories and notes</li>
+        <li data-i18n="free_3">Stone towers, stars and medals</li>
+        <li data-i18n="free_4">Exam mode</li>
+        <li data-i18n="free_5">Weekly insights, widgets and Apple Watch</li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <ul>
+        <li data-i18n="pro_1">Monthly, yearly and all-time insights</li>
+        <li data-i18n="pro_2">Full history and unlimited routines</li>
+        <li data-i18n="pro_3">Ambient sounds, ticking and color patterns</li>
+        <li data-i18n="pro_4">CSV export</li>
+      </ul>
+      <p class="plan-note" data-i18n="pro_note">Try every Pro feature free for 7 days. No card, no automatic charge.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq reveal">
+  <h2 class="section-title" data-i18n="faq_t">Questions</h2>
+  <details><summary data-i18n="q1">Do I need an account?</summary><p data-i18n="a1">No. Open the app and start. Your data stays on your device.</p></details>
+  <details><summary data-i18n="q2">Does it work offline?</summary><p data-i18n="a2">Yes. The timer, stats and rewards work without an internet connection.</p></details>
+  <details><summary data-i18n="q3">Will the free Pro week charge me?</summary><p data-i18n="a3">No. It needs no payment details and ends by itself; the app continues as the free version.</p></details>
+  <details><summary data-i18n="q4">Which devices are supported?</summary><p data-i18n="a4">iPhone, iPad, Apple Watch, Mac and Android phones.</p></details>
+</section>
+
+<section class="final reveal">
+  <img src="img/tower.png" alt="" width="110">
+  <h2 data-i18n="final_t">One stone at a time.</h2>
+  <span class="shimmer-btn" data-i18n="cta_soon">Coming soon to the App Store and Google Play</span>
+</section>
+
 <footer>
-  <p><a href="privacy.html" data-i18n="privacy_policy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms_of_use">Terms of Use</a> · <a href="support.html" data-i18n="support">Support</a></p>
+  <p><a href="privacy.html" data-i18n="privacy_policy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms_of_use">Terms of Use</a> · <a href="support.html" data-i18n="nav_support">Support</a></p>
   <p class="muted">Fulcro · <a href="mailto:cakarsuapps@gmail.com">cakarsuapps@gmail.com</a></p>
 </footer>
 
